@@ -1,0 +1,228 @@
+/* ---------------- Reset minimal ---------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+/* ---------------- Header ---------------- */
+header {
+    background-color: #4a90e2;
+    color: #fff;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+header nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+header nav a:hover {
+    color: #ffd700;
+}
+
+/* ---------------- Main ---------------- */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Section tombola */
+section {
+    width: 100%;
+    max-width: 700px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+/* Tombola ouvert/fermé */
+.tombola-open {
+    border-left: 5px solid #4caf50;
+    padding-left: 15px;
+}
+
+.tombola-closed {
+    border-left: 5px solid #f44336;
+    padding-left: 15px;
+}
+
+/* H2 des tombolas */
+section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+/* Paragraphes */
+section p {
+    margin: 10px 0;
+}
+
+/* ---------------- Buttons / Links ---------------- */
+a.button {
+    display: inline-block;
+    background-color: #4a90e2;
+    color: #fff;
+    padding: 8px 15px;
+    margin: 5px 0;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+a.button:hover {
+    background-color: #1f5fa0;
+}
+
+/* ---------------- Footer ---------------- */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+}
+
+/* ---------------- Formulaires ---------------- */
+form {
+    width: 100%;
+    max-width: 700px;
+    background-color: #fff;
+    padding: 20px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+form .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form label {
+    font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="email"],
+form input[type="password"],
+form select,
+form textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    flex: 1;
+    font-size: 1rem;
+}
+
+form button,
+form input[type="submit"] {
+    background-color: #4a90e2;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+form button:hover,
+form input[type="submit"]:hover {
+    background-color: #1f5fa0;
+}
+
+form .errorlist {
+    color: #f44336;
+    font-size: 0.9rem;
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
+
+/* ---------------- Formulaire responsive ---------------- */
+@media (min-width: 700px) {
+    form .form-row {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    form label {
+        width: 150px;
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 699px) {
+    form {
+        max-width: 90%;
+        padding: 15px;
+    }
+
+    form .form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ---------------- Responsive global ---------------- */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    header nav a {
+        display: block;
+        margin: 5px 0;
+    }
+
+    main {
+        padding: 0 10px;
+    }
+
+    section {
+        max-width: 90%;
+        padding: 15px;
+    }
+
+    form {
+        max-width: 90%;
+        padding: 15px;
+    }
+}

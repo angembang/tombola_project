@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Tombola{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header>
+    <h1>Tombola</h1>
+    <nav>
+        <a href="{% url 'tombola_list' %}">Tombolas</a> |
+        <a href="{% url 'user_register' %}">S'inscrire</a> |
+        {% if user.is_authenticated and user.is_staff %}
+        <a href="{% url 'create_tombola' %}">Créer Tombola</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    {% block content %}
+
+    {% endblock %}
+</main>
+
+<footer>
+    <p>&copy; {% now "Y" %} Tombola App</p>
+</footer>
+
+</body>
+</html>

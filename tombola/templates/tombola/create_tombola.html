@@ -1,0 +1,14 @@
+{% extends 'tombola/layout.html' %}
+
+{% block title %}Créer tombola{% endblock %}
+
+{% block content %}
+    <section>
+        <h2>Créer une nouvelle tombola</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ create_tombola_form.as_p }}
+            <button type="submit">Créer</button>
+        </form>
+    </section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'tombola/layout.html' %}
+
+{% block title %}Tombola{% endblock %}
+
+{% block content %}
+    <section>
+         {% for tombola in tombolas %}
+        <h2>
+            {{ tombola.name }} -
+            {% if tombola.is_active %}
+            Ouvert
+            {% else %}
+            Fermé
+            {% endif %}
+        </h2>
+        <p>{{ tombola.description }}</p>
+        <p>
+            <a href="/buy/{{ tombola.id }}">Acheter un ticket</a> |
+            {% if user.is_authenticated and user.is_staff %}
+            <a href="/draw/{{ tombola.id }}">Tirer au sort</a>
+            {% endif %}
+        </p>
+       {% endfor %}
+    </section>
+{% endblock %}

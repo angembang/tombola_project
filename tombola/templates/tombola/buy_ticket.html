@@ -1,0 +1,14 @@
+{% extends 'tombola/layout.html' %}
+
+{% block title %}Billeterie{% endblock %}
+
+{% block content %}
+    <section>
+        <h2>Acheter un ticket</h2>
+        <form method=post>
+            {% csrf_token %}
+            {{ buy_ticket_form.as_p }}
+            <button type="submit">Acheter</button>
+        </form>
+    </section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'tombola/layout.html' %}
+
+{% block title %}Gagnants{% endblock %}
+
+{% block content %}
+    <section>
+        <h2>Gagnants</h2>
+        <section>
+            {% for ticket in winners %}
+            <h3>{{ tombola.name }}</h3>
+            <p>Gagnant : {{ ticket.owner.first_name }} {{ ticket.owner.last_name }}</p>
+            <p>Numero ticket : {{ ticket.number }}</p>
+            {% endfor %}
+        </section>
+    </section>
+{% endblock %}
